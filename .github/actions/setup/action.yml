@@ -1,5 +1,5 @@
 name: "Set up toolchain"
-description: "Checkout plus Go, Node, pnpm, and the Wails CLI shared by CI and release."
+description: "Go, Node, pnpm, and the Wails CLI shared by CI and release."
 
 inputs:
   cache:
@@ -10,11 +10,6 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: actions/checkout@v7
-      with:
-        fetch-depth: 1
-        persist-credentials: false
-
     - uses: actions/setup-go@v7
       with:
         go-version-file: go.mod

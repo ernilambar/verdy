@@ -55,6 +55,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
       # Tag refs cannot restore each other's caches and nothing on main
       # warms them, so caching here would only add a save step.
       - uses: ./.github/actions/setup
