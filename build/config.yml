@@ -10,7 +10,7 @@ info:
   description: "A simple Mac app that fixes your grammar fast and makes your writing better"
   copyright: "© 2026, Nilambar Sharma"
   comments: "A simple Mac app that fixes your grammar fast and makes your writing better"
-  version: "0.1.0"
+  version: "0.1.1"
 
 dev_mode:
   root_path: .

@@ -37,6 +37,9 @@ go vet ./...
 # Format Go sources
 go fmt ./...
 
+# Validate the changelog
+npx @nilambar/flatlog validate
+
 # Regenerate bindings after changing exported Go service methods or types
 wails3 generate bindings -clean=true -time-type=Date
 
@@ -54,6 +57,7 @@ wails3 generate bindings -clean=true -time-type=Date
 - **OpenAI-compatible contract.** Requests go to `{endpoint}/chat/completions`; responses must expose `choices[].message.content`, `usage`, and `model`. Endpoint normalization (trailing slash, already-suffixed path) lives in `api.go`.
 - **Platform scope.** Keep builds and code paths to macOS 15+ on arm64. Do not add Windows, Linux, Intel, or universal targets.
 - **CI runs on Linux.** `.github/workflows/ci.yml` lints and tests on `ubuntu-latest` with `CGO_ENABLED=0 -tags purego`, which lets Wails compile without cgo; this is not a Linux target. Only `release.yml` uses a macOS runner, which costs 10× in this private repo. Keep it that way.
+- **Changelog.** `CHANGELOG.md` is managed with [flatlog](https://github.com/ernilambar/flatlog), never hand-formatted. Add entries with `npx @nilambar/flatlog bullet "Fixed: ..."`, promote releases with `npx @nilambar/flatlog release <version>`, and start the next cycle with `npx @nilambar/flatlog next`. Validate with `npx @nilambar/flatlog validate` before committing; a changelog that fails validation must not be committed.
 - **Style.** Follow `.editorconfig`: tabs, LF endings, final newline. Use pnpm only; the lockfile is `frontend/pnpm-lock.yaml`, and `npm`/`yarn` are not supported.
 
 ## Quality gate

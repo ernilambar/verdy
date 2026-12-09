@@ -55,8 +55,8 @@ The tag must match `info.version` in `build/config.yml`:
 ```bash
 # Set info.version in build/config.yml, commit, push main, then tag.
 git push origin main
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 The workflow runs `./scripts/bundle.sh` on a macOS arm64 runner and attaches
