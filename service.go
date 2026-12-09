@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"regexp"
 	"strings"
 )
 
@@ -145,6 +146,23 @@ func (s *VerdyService) TestConnection(ctx context.Context, input ConnectionInput
 	}, nil
 }
 
+var (
+	emailSentinelRe = regexp.MustCompile(`(?i)</?(?:greeting|sign_off)>`)
+	blankLinesRe    = regexp.MustCompile(`\n{3,}`)
+)
+
+// normalizeEmailOutput removes the <greeting> and <sign_off> sentinel tags the
+// prompt shows the model. Providers occasionally echo those tags; the frontend
+// sanitizer then drops the tags but keeps their newlines, which rendered as two
+// blank lines around the greeting and closing. Collapse the leftover runs so
+// the email keeps exactly one blank line in both places.
+func normalizeEmailOutput(output string) string {
+	output = strings.ReplaceAll(output, "\r\n", "\n")
+	output = emailSentinelRe.ReplaceAllString(output, "")
+	output = blankLinesRe.ReplaceAllString(output, "\n\n")
+	return strings.TrimSpace(output)
+}
+
 func (s *VerdyService) Generate(ctx context.Context, request GenerateRequest) (GenerateResult, error) {
 	settings := readSettings()
 	if strings.TrimSpace(settings.Endpoint) == "" ||
@@ -172,6 +190,9 @@ func (s *VerdyService) Generate(ctx context.Context, request GenerateRequest) (G
 
 	if ok {
 		if output, found := asString(valueAt(body, "choices", "0", "message", "content")); found {
+			if request.Mode == "email" {
+				output = normalizeEmailOutput(output)
+			}
 			return GenerateResult{
 				OK:     true,
 				Output: output,

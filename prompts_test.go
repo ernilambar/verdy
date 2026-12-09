@@ -11,8 +11,9 @@ const expectedDefaultProofreadSystem = "You are an expert proofreader. Apply min
 const expectedDefaultEmailSystem = "You are an expert email writer. Transform the given notes, bullet points, or rough draft into a polished, well-written email." +
 	" Tone: formal and professional, but not stiff or bureaucratic. Replace slang and casual phrasing." +
 	" Match the register appropriate to the input's context and audience — whether a colleague, client, vendor, or external party. Replace vulgar or offensive words with neutral equivalents; do not echo them. No emojis, no exclamation marks unless the input explicitly requires them. Do not add subject lines, headers, or signatures beyond the closing. Body: match the length and detail of the input — do not pad, add filler sentences, or introduce context/pleasantries not implied by the input. A one-sentence input should produce a one-to-two-sentence body, not multiple paragraphs. Preserve the intent and all factual details from the input. Improve clarity, grammar, and flow. Do not invent facts, names, dates, or commitments not present in the input. Output only the email text. No preamble, no explanation, no code fences." +
-	" Open with exactly this line, then a blank line:\n<greeting>\nHi,\n</greeting>" +
-	" Close with exactly these lines, verbatim, and add nothing after them:\n<sign_off>\nRegards,\n</sign_off>"
+	" Open with exactly this line, followed by exactly one blank line:\n<greeting>\nHi,\n</greeting>" +
+	" Precede the closing with exactly one blank line. Close with exactly these lines, verbatim, and add nothing after them:\n<sign_off>\nRegards,\n</sign_off>" +
+	" Never output the <greeting> or <sign_off> tags themselves — include only the text inside them."
 
 // TestDefaultPrompts locks the prompt text produced by the default settings.
 // Changes here are intentional prompt changes, not incidental refactors.
@@ -72,8 +73,9 @@ func TestPromptLayers(t *testing.T) {
 					t.Error("vulgarity baseline missing")
 				}
 
-				greetingRule := "Open with exactly this line, then a blank line:\n<greeting>\n" + tc.settings.EmailGreeting + "\n</greeting>"
-				signOffRule := "Close with exactly these lines, verbatim, and add nothing after them:\n<sign_off>\n" + tc.settings.EmailSignOff + "\n</sign_off>"
+				greetingRule := "Open with exactly this line, followed by exactly one blank line:\n<greeting>\n" + tc.settings.EmailGreeting + "\n</greeting>"
+				signOffRule := "Precede the closing with exactly one blank line. Close with exactly these lines, verbatim, and add nothing after them:\n<sign_off>\n" + tc.settings.EmailSignOff + "\n</sign_off>"
+				tagRule := "Never output the <greeting> or <sign_off> tags themselves"
 				if mode == "email" {
 					if got, want := strings.Contains(system, greetingRule), tc.settings.EmailGreeting != ""; got != want {
 						t.Errorf("greeting rule presence = %v, want %v", got, want)
@@ -81,11 +83,17 @@ func TestPromptLayers(t *testing.T) {
 					if got, want := strings.Contains(system, signOffRule), tc.settings.EmailSignOff != ""; got != want {
 						t.Errorf("sign-off rule presence = %v, want %v", got, want)
 					}
+					if got, want := strings.Contains(system, tagRule), tc.settings.EmailGreeting != "" || tc.settings.EmailSignOff != ""; got != want {
+						t.Errorf("tag rule presence = %v, want %v", got, want)
+					}
 				} else {
 					if strings.Contains(system, "Open with exactly this line") {
 						t.Error("proofread prompt must not contain email structure rules")
 					}
 					if strings.Contains(system, "Close with exactly these lines") {
+						t.Error("proofread prompt must not contain email structure rules")
+					}
+					if strings.Contains(system, tagRule) {
 						t.Error("proofread prompt must not contain email structure rules")
 					}
 				}

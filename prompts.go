@@ -54,12 +54,15 @@ func emailStructureRules(settings Settings) string {
 	greeting := strings.TrimSpace(settings.EmailGreeting)
 	signOff := strings.TrimSpace(settings.EmailSignOff)
 
-	rules := make([]string, 0, 2)
+	rules := make([]string, 0, 3)
 	if greeting != "" {
-		rules = append(rules, "Open with exactly this line, then a blank line:\n<greeting>\n"+greeting+"\n</greeting>")
+		rules = append(rules, "Open with exactly this line, followed by exactly one blank line:\n<greeting>\n"+greeting+"\n</greeting>")
 	}
 	if signOff != "" {
-		rules = append(rules, "Close with exactly these lines, verbatim, and add nothing after them:\n<sign_off>\n"+signOff+"\n</sign_off>")
+		rules = append(rules, "Precede the closing with exactly one blank line. Close with exactly these lines, verbatim, and add nothing after them:\n<sign_off>\n"+signOff+"\n</sign_off>")
+	}
+	if len(rules) > 0 {
+		rules = append(rules, "Never output the <greeting> or <sign_off> tags themselves — include only the text inside them.")
 	}
 	return strings.Join(rules, " ")
 }
