@@ -97,12 +97,24 @@ jobs:
           archive="dist/$APP_NAME-macos-arm64.zip"
           # The tap's cask pins this zip's sha256, so assets are never replaced:
           # a bad release gets a new patch tag, not a re-upload.
-          # Keep only the compare link from GitHub's generated notes; it falls
-          # back to the commit list URL when there is no previous release.
-          notes="$(gh api "repos/$GH_REPO/releases/generate-notes" \
-            -f tag_name="$TAG" --jq .body | grep -F '**Full Changelog**')"
+          version="${TAG#v}"
+          notes="$(npx --yes @nilambar/flatlog@2.1.0 get-release-notes "$version")"
+          [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
+
+          # The current tag has no release yet, so "latest" is the previous
+          # stable release. This skips drafts and prereleases and is wrong for
+          # backport releases, which need the tag they branch from.
+          previous="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          {
+            printf '%s\n' "$notes"
+            if [ -n "$previous" ] && [ "$previous" != "$TAG" ]; then
+              printf '\n**Full Changelog**: %s/%s/compare/%s...%s\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "$TAG"
+            fi
+          } > "$RUNNER_TEMP/release-notes.md"
+
           gh release create "$TAG" \
             --verify-tag \
             --title "$TAG" \
-            --notes "$notes" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
             "$archive" dist/SHA256SUMS
