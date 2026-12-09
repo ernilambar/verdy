@@ -25,35 +25,19 @@ concurrency:
 jobs:
   check:
     name: Lint and test
+    # Draft PRs skip CI entirely; opening one for early feedback spends no
+    # runner minutes until it is marked ready for review.
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     # Linux is enough: purego lets Wails compile without cgo, so the Go code is
     # vetted for darwin/arm64 and tested here at a tenth of the macOS cost.
     # The real macOS build only runs in release.yml.
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     env:
       CGO_ENABLED: "0"
       GOFLAGS: -tags=purego
     steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      # Reads the pnpm version from frontend/package.json#packageManager.
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          package_json_file: frontend/package.json
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: frontend/pnpm-lock.yaml
+      - uses: ./.github/actions/setup
 
       # main.go embeds frontend/dist, so the frontend must build before Go can
       # compile, vet, or test the main package.
@@ -65,8 +49,7 @@ jobs:
 
       - name: Check bindings are committed
         run: |
-          go install "github.com/wailsapp/wails/v3/cmd/wails3@$(go list -m -f '{{.Version}}' github.com/wailsapp/wails/v3)"
-          "$(go env GOPATH)/bin/wails3" generate bindings -clean=true -time-type=Date
+          wails3 generate bindings -clean=true -time-type=Date
           find frontend/bindings -type f -exec chmod 644 {} +
           if [ -n "$(git status --porcelain -- frontend/bindings)" ]; then
             echo "wails bindings are stale; run wails3 generate bindings and commit:" >&2

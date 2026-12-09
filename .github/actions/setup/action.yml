@@ -1,0 +1,39 @@
+name: "Set up toolchain"
+description: "Checkout plus Go, Node, pnpm, and the Wails CLI shared by CI and release."
+
+inputs:
+  cache:
+    description: "Enable the Go module and pnpm caches."
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 1
+        persist-credentials: false
+
+    - uses: actions/setup-go@v7
+      with:
+        go-version-file: go.mod
+        cache: ${{ inputs.cache == 'true' }}
+
+    # Reads the pnpm version from frontend/package.json#packageManager.
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      with:
+        package_json_file: frontend/package.json
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
+        cache-dependency-path: frontend/pnpm-lock.yaml
+        package-manager-cache: ${{ inputs.cache == 'true' }}
+
+    - name: Install Wails CLI
+      shell: bash
+      run: |
+        go install "github.com/wailsapp/wails/v3/cmd/wails3@$(go list -m -f '{{.Version}}' github.com/wailsapp/wails/v3)"
+        echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"

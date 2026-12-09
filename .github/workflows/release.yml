@@ -5,7 +5,7 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref_name }}
@@ -51,36 +51,15 @@ jobs:
     # scripts/bundle.sh re-checks the hardware and the produced binary, so a
     # misconfigured runner fails instead of shipping an unusable Intel build.
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 12
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      # Tag refs cannot restore each other's caches and nothing on main
+      # warms them, so caching here would only add a save step.
+      - uses: ./.github/actions/setup
         with:
-          fetch-depth: 1
-          persist-credentials: false
-
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          # Tag refs cannot restore each other's caches and nothing on main
-          # warms them, so caching here would only add a save step.
-          cache: false
-
-      # Reads the pnpm version from frontend/package.json#packageManager.
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          package_json_file: frontend/package.json
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          package-manager-cache: false
-
-      - name: Install Wails
-        run: |
-          go install "github.com/wailsapp/wails/v3/cmd/wails3@$(go list -m -f '{{.Version}}' github.com/wailsapp/wails/v3)"
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          cache: "false"
 
       - name: Build
         run: |
