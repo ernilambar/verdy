@@ -60,16 +60,8 @@ git push origin v0.1.1
 ```
 
 The workflow runs `./scripts/bundle.sh` on a macOS arm64 runner and attaches
-`Verdy-macos-arm64.zip` and `SHA256SUMS` to the GitHub release.
-That zip is the asset the [homebrew-tap](https://github.com/ernilambar/homebrew-tap)
-cask expects. Add the cask once, then bump it after each release:
-
-```bash
-# First release only.
-bin/add-cask verdy ernilambar/verdy <version> "Proofread and rewrite text via an OpenAI-compatible API"
-# Later releases.
-bin/release-cask verdy <version>
-```
+`Verdy-macos-arm64.zip` and `SHA256SUMS` to the GitHub release. The Homebrew
+cask that consumes that zip is maintained in a separate repository.
 
 ## Commands
 
