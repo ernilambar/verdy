@@ -82,7 +82,7 @@ jobs:
           # The tap's cask pins this zip's sha256, so assets are never replaced:
           # a bad release gets a new patch tag, not a re-upload.
           version="${TAG#v}"
-          notes="$(npx --yes @nilambar/flatlog@2.1.0 get-release-notes "$version")"
+          notes="$(npx --yes @nilambar/flatlog@3.0.0 get-release-notes "$version")"
           [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
 
           # The current tag has no release yet, so "latest" is the previous
