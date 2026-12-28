@@ -27,7 +27,7 @@
 		"preview": "vite preview"
 	},
 	"dependencies": {
-		"@wailsio/runtime": "3.1.0",
+		"@wailsio/runtime": "3.2.0",
 		"dompurify": "^3.5.1"
 	},
 	"devDependencies": {
