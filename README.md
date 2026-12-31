@@ -4,10 +4,10 @@
 
 A simple Mac app that fixes your grammar fast and makes your writing better.
 
-[![Latest release](https://img.shields.io/github/v/release/ernilambar/verdy?style=flat&logo=github&label=release&color=007ec6)](https://github.com/ernilambar/verdy/releases/latest)
-[![macOS 15 or later, Apple Silicon](https://img.shields.io/badge/macOS%2015%2B-Apple%20Silicon-007ec6?style=flat&logo=apple)](#install)
-[![CI](https://img.shields.io/github/actions/workflow/status/ernilambar/verdy/ci.yml?style=flat&logo=githubactions&logoColor=white&label=CI&color=007ec6)](https://github.com/ernilambar/verdy/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/ernilambar/verdy?style=flat&label=License&color=007ec6)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/ernilambar/verdy?label=release&color=blue)](https://github.com/ernilambar/verdy/releases/latest)
+[![CI status](https://img.shields.io/github/actions/workflow/status/ernilambar/verdy/ci.yml?branch=main&label=CI)](https://github.com/ernilambar/verdy/actions/workflows/ci.yml)
+[![Supported platforms](https://img.shields.io/badge/platform-macOS%2015%2B-blue)](#install)
+[![License](https://img.shields.io/github/license/ernilambar/verdy?label=license&color=blue)](LICENSE)
 
 Proofread and rewrite text through any OpenAI-compatible API. Svelte 5 + Vite frontend, Go (Wails 3) backend, packaged as a native macOS `.app`. Apple Silicon and macOS 15+ only.
 
