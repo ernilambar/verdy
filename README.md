@@ -6,7 +6,7 @@ A simple Mac app that fixes your grammar fast and makes your writing better.
 
 [![Latest release](https://img.shields.io/github/v/release/ernilambar/verdy?label=release&color=blue)](https://github.com/ernilambar/verdy/releases/latest)
 [![CI status](https://img.shields.io/github/actions/workflow/status/ernilambar/verdy/ci.yml?branch=main&label=CI)](https://github.com/ernilambar/verdy/actions/workflows/ci.yml)
-[![Supported platforms](https://img.shields.io/badge/platform-macOS%2015%2B-blue)](#install)
+[![Supported platforms](https://img.shields.io/badge/platform-macOS%2015%2B-blue?logo=apple)](#install)
 [![License](https://img.shields.io/github/license/ernilambar/verdy?label=license&color=blue)](LICENSE)
 
 Proofread and rewrite text through any OpenAI-compatible API. Svelte 5 + Vite frontend, Go (Wails 3) backend, packaged as a native macOS `.app`. Apple Silicon and macOS 15+ only.
