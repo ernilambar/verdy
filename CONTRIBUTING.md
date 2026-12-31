@@ -25,7 +25,7 @@ Contributions are welcome. Verdy targets Apple Silicon Macs running macOS 15 or 
 - Use concise, imperative commit subjects, e.g. `Add model filtering`. Do not use conventional prefixes such as `feat:` or `fix:`.
 - Update `README.md` when user-visible behavior changes.
 - Include the commands you ran and their results in the pull request description.
-- Format Markdown with `./scripts/format-docs.sh`; it skips `CHANGELOG.md`, which flatlog owns.
+- Format Markdown with `./scripts/format-docs.sh`.
 
 ## Requirements
 

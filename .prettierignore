@@ -1,6 +1,3 @@
-# Owned by flatlog, which writes its own spacing around release headers.
-CHANGELOG.md
-
 # Generated or vendored output.
 frontend/bindings/
 frontend/dist/

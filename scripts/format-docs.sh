@@ -4,7 +4,6 @@
 #   ./scripts/format-docs.sh           rewrite Markdown in place
 #   ./scripts/format-docs.sh --check   exit 1 if any file would change
 #
-# CHANGELOG.md is owned by flatlog and excluded through .prettierignore.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
