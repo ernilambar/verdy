@@ -1,0 +1,12 @@
+# Owned by flatlog, which writes its own spacing around release headers.
+CHANGELOG.md
+
+# Generated or vendored output.
+frontend/bindings/
+frontend/dist/
+frontend/node_modules/
+bin/
+dist/
+build/
+.task/
+.wails/

@@ -25,6 +25,7 @@ Contributions are welcome. Verdy targets Apple Silicon Macs running macOS 15 or 
 - Use concise, imperative commit subjects, e.g. `Add model filtering`. Do not use conventional prefixes such as `feat:` or `fix:`.
 - Update `README.md` when user-visible behavior changes.
 - Include the commands you ran and their results in the pull request description.
+- Format Markdown with `./scripts/format-docs.sh`; it skips `CHANGELOG.md`, which flatlog owns.
 
 ## Requirements
 
@@ -59,22 +60,22 @@ Use pnpm, not npm or yarn; the lockfile is `frontend/pnpm-lock.yaml`.
 
 `./scripts/bundle.sh` writes these to `dist/`:
 
-| Artifact | Contents |
-|----------|----------|
-| `Verdy.app` | Ad-hoc signed arm64 app bundle |
-| `Verdy-macos-arm64.zip` | Zipped app bundle |
-| `SHA256SUMS` | SHA-256 digests |
+| Artifact                | Contents                       |
+| ----------------------- | ------------------------------ |
+| `Verdy.app`             | Ad-hoc signed arm64 app bundle |
+| `Verdy-macos-arm64.zip` | Zipped app bundle              |
+| `SHA256SUMS`            | SHA-256 digests                |
 
 ## Commands
 
-| Task | Command |
-|------|---------|
-| Run | `wails3 dev` |
-| Package | `wails3 task package` |
-| Frontend build | `cd frontend && pnpm run build` |
-| Go tests | `go test ./...` |
-| Go vet | `go vet ./...` |
-| Go format | `go fmt ./...` |
+| Task                | Command                                                |
+| ------------------- | ------------------------------------------------------ |
+| Run                 | `wails3 dev`                                           |
+| Package             | `wails3 task package`                                  |
+| Frontend build      | `cd frontend && pnpm run build`                        |
+| Go tests            | `go test ./...`                                        |
+| Go vet              | `go vet ./...`                                         |
+| Go format           | `go fmt ./...`                                         |
 | Regenerate bindings | `wails3 generate bindings -clean=true -time-type=Date` |
 
 ## Architecture
@@ -92,21 +93,21 @@ Generated bindings must not be edited by hand. After changing exported Go servic
 
 ## Project layout
 
-| Path | Purpose |
-|------|---------|
-| `frontend/src/` | Svelte 5 frontend |
-| `frontend/bindings/` | Generated JS bindings (do not edit) |
-| `main.go` | Wails entrypoint and window setup |
-| `service.go` | Bound service methods |
-| `open_file.go` | Open panel and text file loading |
-| `api.go` | HTTP client, endpoint handling, response metadata |
-| `prompts.go` | Prompts and tone instructions |
-| `settings.go` | Settings persistence |
-| `scripts/` | Development and release scripts |
-| `build/` | Wails app metadata and macOS packaging assets |
-| `assets/icon.png` | Icon for docs (1024×1024 copy of `build/appicon.png`) |
-| `build/appicon.png` | App icon source (1024×1024) |
-| `build/darwin/icons.icns` | App icon, generated from `build/appicon.png` |
+| Path                      | Purpose                                               |
+| ------------------------- | ----------------------------------------------------- |
+| `frontend/src/`           | Svelte 5 frontend                                     |
+| `frontend/bindings/`      | Generated JS bindings (do not edit)                   |
+| `main.go`                 | Wails entrypoint and window setup                     |
+| `service.go`              | Bound service methods                                 |
+| `open_file.go`            | Open panel and text file loading                      |
+| `api.go`                  | HTTP client, endpoint handling, response metadata     |
+| `prompts.go`              | Prompts and tone instructions                         |
+| `settings.go`             | Settings persistence                                  |
+| `scripts/`                | Development and release scripts                       |
+| `build/`                  | Wails app metadata and macOS packaging assets         |
+| `assets/icon.png`         | Icon for docs (1024×1024 copy of `build/appicon.png`) |
+| `build/appicon.png`       | App icon source (1024×1024)                           |
+| `build/darwin/icons.icns` | App icon, generated from `build/appicon.png`          |
 
 To change the icon, replace `build/appicon.png` and `assets/icon.png`, then regenerate `icons.icns`:
 
@@ -123,6 +124,7 @@ cd frontend && pnpm install --frozen-lockfile && cd ..
 wails3 generate bindings -clean=true -time-type=Date
 cd frontend && pnpm run build && cd ..
 go fmt ./...
+./scripts/format-docs.sh --check
 go vet ./...
 go test ./...
 wails3 task package

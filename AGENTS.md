@@ -37,6 +37,12 @@ go vet ./...
 # Format Go sources
 go fmt ./...
 
+# Format Markdown docs; CHANGELOG.md is excluded
+./scripts/format-docs.sh
+
+# Check Markdown formatting without writing
+./scripts/format-docs.sh --check
+
 # Validate the changelog
 npx @nilambar/flatlog@3.3.0 validate
 
@@ -59,6 +65,7 @@ wails3 generate bindings -clean=true -time-type=Date
 - **CI runs on Linux.** `.github/workflows/ci.yml` lints and tests on `ubuntu-latest` with `CGO_ENABLED=0 -tags purego`, which lets Wails compile without cgo; this is not a Linux target. Only `release.yml` uses a macOS runner, which costs 10× in this private repo. Keep it that way.
 - **Changelog.** `CHANGELOG.md` is managed with [flatlog](https://github.com/ernilambar/flatlog), never hand-formatted. Add entries with `npx @nilambar/flatlog@3.3.0 bullet "Fixed: ..."`, promote releases with `npx @nilambar/flatlog@3.3.0 release <version>`, and start the next cycle with `npx @nilambar/flatlog@3.3.0 next`. Validate with `npx @nilambar/flatlog@3.3.0 validate` before committing; a changelog that fails validation must not be committed.
 - **Style.** Follow `.editorconfig`: tabs, LF endings, final newline. Use pnpm only; the lockfile is `frontend/pnpm-lock.yaml`, and `npm`/`yarn` are not supported.
+- **Markdown.** `./scripts/format-docs.sh` formats `README.md`, `CONTRIBUTING.md`, and `AGENTS.md` with pinned Prettier (`npx --yes prettier@3.10.3`), so the first run needs network. `CHANGELOG.md` is listed in `.prettierignore` because flatlog owns its spacing; never run Prettier on it.
 
 ## Quality gate
 
@@ -69,6 +76,7 @@ cd frontend && pnpm install --frozen-lockfile && cd ..
 wails3 generate bindings -clean=true -time-type=Date
 cd frontend && pnpm run build && cd ..
 go fmt ./...
+./scripts/format-docs.sh --check
 go vet ./...
 go test ./...
 wails3 task package
