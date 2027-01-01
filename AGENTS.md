@@ -28,8 +28,8 @@ Runtime configuration is entered in the app's Settings screen and stored at `~/L
 | `go test ./...`                                        | Run tests                                                                                            |
 | `go vet ./...`                                         | Run static checks (no linter is configured)                                                          |
 | `go fmt ./...`                                         | Format Go sources                                                                                    |
-| `./scripts/format-docs.sh`                             | Format all Markdown, including `CHANGELOG.md`, with Prettier `3.10.3` (needs network on first run)   |
-| `./scripts/format-docs.sh --check`                     | Check Markdown formatting without writing                                                            |
+| `npx prettier@3 --write "**/*.md"`                     | Format all Markdown with Prettier after editing any Markdown file                                    |
+| `npx prettier@3 --check "**/*.md"`                     | Check Markdown formatting without writing                                                            |
 | `wails3 generate bindings -clean=true -time-type=Date` | Regenerate bindings after changing exported Go service methods or types                              |
 | `npx --yes @nilambar/flatlog@3.4.0 validate`           | Validate the changelog                                                                               |
 | `./scripts/bundle.sh`                                  | Run the quality gate and write `dist/Verdy.app`, `dist/Verdy-macos-arm64.zip`, and `dist/SHA256SUMS` |
@@ -68,7 +68,7 @@ cd frontend && pnpm install --frozen-lockfile && cd ..
 wails3 generate bindings -clean=true -time-type=Date
 cd frontend && pnpm run build && cd ..
 go fmt ./...
-./scripts/format-docs.sh --check
+npx prettier@3 --check "**/*.md"
 go vet ./...
 go test ./...
 wails3 task package
